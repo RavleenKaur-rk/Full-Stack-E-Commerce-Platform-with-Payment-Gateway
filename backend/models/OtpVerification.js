@@ -2,6 +2,13 @@ const mongoose = require("mongoose");
 
 const otpVerificationSchema = new mongoose.Schema(
   {
+    challengeId: {
+      type: String,
+      required: true,
+      unique: true,
+      match: /^[a-f0-9]{32}$/
+    },
+
     userId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
@@ -29,7 +36,11 @@ const otpVerificationSchema = new mongoose.Schema(
 
     otpHash: {
       type: String,
-      select: false
+      select: false,
+      required: function () {
+        return this.method === "email";
+      },
+      match: /^[a-f0-9]{64}$/
     },
 
     providerReference: {
@@ -44,14 +55,40 @@ const otpVerificationSchema = new mongoose.Schema(
       max: 5
     },
 
+    maxAttempts: {
+      type: Number,
+      default: 5,
+      min: 1,
+      max: 5
+    },
+
     isUsed: {
       type: Boolean,
       default: false
     },
 
+    status: {
+      type: String,
+      enum: [
+        "pending",
+        "active",
+        "verified",
+        "expired",
+        "blocked",
+        "invalidated",
+        "failed"
+      ],
+      default: "pending"
+    },
+
     lastSentAt: {
       type: Date,
       default: Date.now
+    },
+
+    verifiedAt: {
+      type: Date,
+      default: null
     },
 
     expiresAt: {
@@ -76,6 +113,23 @@ otpVerificationSchema.index({
   purpose: 1,
   isUsed: 1
 });
+
+// Prevent multiple active or pending OTP challenges
+// for the same user and authentication purpose
+otpVerificationSchema.index(
+  {
+    userId: 1,
+    purpose: 1
+  },
+  {
+    unique: true,
+    partialFilterExpression: {
+      status: {
+        $in: ["pending", "active"]
+      }
+    }
+  }
+);
 
 module.exports = mongoose.model(
   "OtpVerification",

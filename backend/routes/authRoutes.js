@@ -4,6 +4,10 @@ const rateLimit = require("express-rate-limit");
 const {
   registerUser,
   loginUser,
+  verifyAuthOTP,
+  resendAuthOTP,
+  forgotPassword,
+  resetPassword,
   getProfile
 } = require("../controllers/authController");
 
@@ -24,8 +28,11 @@ const authLimiter = rateLimit({
 });
 
 router.post("/register", authLimiter, registerUser);
-
 router.post("/login", authLimiter, loginUser);
+router.post("/verify-otp", authLimiter, verifyAuthOTP);
+router.post("/resend-otp", authLimiter, resendAuthOTP);
+router.post("/forgot-password", authLimiter, forgotPassword);
+router.post("/reset-password", authLimiter, resetPassword);
 
 router.get("/profile", protect, getProfile);
 
