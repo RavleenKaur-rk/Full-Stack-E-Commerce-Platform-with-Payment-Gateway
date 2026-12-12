@@ -1,5 +1,6 @@
 const Cart = require("../models/Cart");
 const Wishlist = require("../models/Wishlist");
+const Product = require("../models/Product");
 
 const validString = (value, max) =>
   typeof value === "string" &&
@@ -34,7 +35,61 @@ const handleError = (res, error) => {
   return fail(res, 500, "Shopping operation failed");
 };
 
+// Validate product and available stock
+
+const validateProductStock = async (
+  productId,
+  size,
+  quantity
+) => {
+  const product = await Product.findOne({
+    productId,
+    isActive: true
+  }).lean();
+
+  if (!product) {
+    return {
+      valid: false,
+      status: 404,
+      message: "Product not found or unavailable"
+    };
+  }
+
+  const inventory = product.inventory.find(
+    item => item.size === size
+  );
+
+  if (!inventory || !product.sizes.includes(size)) {
+    return {
+      valid: false,
+      status: 400,
+      message: "Selected size is not available"
+    };
+  }
+
+  if (inventory.stock === 0) {
+    return {
+      valid: false,
+      status: 409,
+      message: "Selected size is out of stock"
+    };
+  }
+
+  if (quantity > inventory.stock) {
+    return {
+      valid: false,
+      status: 409,
+      message: `Only ${inventory.stock} units available for this size`
+    };
+  }
+
+  return {
+    valid: true
+  };
+};
+
 // Get customer's cart
+
 const getCart = async (req, res) => {
   try {
     const cart = await Cart.findOne({
@@ -52,16 +107,22 @@ const getCart = async (req, res) => {
 };
 
 // Add product to cart
+
 const addToCart = async (req, res) => {
   try {
-    const { productId, size, quantity = 1 } = req.body;
+    const { productId, size, quantity = 1 } =
+      req.body || {};
 
     if (
       !validString(productId, 100) ||
       !validString(size, 30) ||
       !validQuantity(quantity)
     ) {
-      return fail(res, 400, "Invalid product, size or quantity");
+      return fail(
+        res,
+        400,
+        "Invalid product, size or quantity"
+      );
     }
 
     const id = productId.trim();
@@ -84,12 +145,32 @@ const addToCart = async (req, res) => {
         item.size === selectedSize
     );
 
-    if (existing) {
-      if (existing.quantity + quantity > 99) {
-        return fail(res, 400, "Maximum quantity is 99");
-      }
+    const finalQuantity = existing
+      ? existing.quantity + quantity
+      : quantity;
 
-      existing.quantity += quantity;
+    if (finalQuantity > 99) {
+      return fail(res, 400, "Maximum quantity is 99");
+    }
+
+    // Validate combined cart quantity against stock
+
+    const validation = await validateProductStock(
+      id,
+      selectedSize,
+      finalQuantity
+    );
+
+    if (!validation.valid) {
+      return fail(
+        res,
+        validation.status,
+        validation.message
+      );
+    }
+
+    if (existing) {
+      existing.quantity = finalQuantity;
 
     } else {
       if (cart.items.length >= 100) {
@@ -117,9 +198,11 @@ const addToCart = async (req, res) => {
 };
 
 // Update product quantity
+
 const updateCart = async (req, res) => {
   try {
-    const { productId, size, quantity } = req.body;
+    const { productId, size, quantity } =
+      req.body || {};
 
     if (
       !validString(productId, 100) ||
@@ -128,6 +211,9 @@ const updateCart = async (req, res) => {
     ) {
       return fail(res, 400, "Invalid cart details");
     }
+
+    const id = productId.trim();
+    const selectedSize = size.trim();
 
     const cart = await Cart.findOne({
       userId: req.user._id
@@ -139,12 +225,28 @@ const updateCart = async (req, res) => {
 
     const item = cart.items.find(
       item =>
-        item.productId === productId.trim() &&
-        item.size === size.trim()
+        item.productId === id &&
+        item.size === selectedSize
     );
 
     if (!item) {
       return fail(res, 404, "Product not found in bag");
+    }
+
+    // Validate updated quantity
+
+    const validation = await validateProductStock(
+      id,
+      selectedSize,
+      quantity
+    );
+
+    if (!validation.valid) {
+      return fail(
+        res,
+        validation.status,
+        validation.message
+      );
     }
 
     item.quantity = quantity;
@@ -163,9 +265,10 @@ const updateCart = async (req, res) => {
 };
 
 // Remove product from cart
+
 const removeFromCart = async (req, res) => {
   try {
-    const { productId, size } = req.body;
+    const { productId, size } = req.body || {};
 
     if (
       !validString(productId, 100) ||
@@ -207,6 +310,7 @@ const removeFromCart = async (req, res) => {
 };
 
 // Get customer's wishlist
+
 const getWishlist = async (req, res) => {
   try {
     const wishlist = await Wishlist.findOne({
@@ -224,9 +328,10 @@ const getWishlist = async (req, res) => {
 };
 
 // Add or remove wishlist product
+
 const toggleWishlist = async (req, res) => {
   try {
-    const { productId } = req.body;
+    const { productId } = req.body || {};
 
     if (!validString(productId, 100)) {
       return fail(res, 400, "Invalid product ID");
@@ -253,6 +358,21 @@ const toggleWishlist = async (req, res) => {
       );
 
     } else {
+      // Only existing active products can be added
+
+      const product = await Product.exists({
+        productId: id,
+        isActive: true
+      });
+
+      if (!product) {
+        return fail(
+          res,
+          404,
+          "Product not found or unavailable"
+        );
+      }
+
       if (wishlist.products.length >= 500) {
         return fail(res, 400, "Wishlist is full");
       }
@@ -276,9 +396,10 @@ const toggleWishlist = async (req, res) => {
 };
 
 // Remove wishlist product
+
 const removeFromWishlist = async (req, res) => {
   try {
-    const { productId } = req.body;
+    const { productId } = req.body || {};
 
     if (!validString(productId, 100)) {
       return fail(res, 400, "Invalid product ID");

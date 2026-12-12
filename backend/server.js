@@ -9,9 +9,12 @@ const connectDB = require("./config/db");
 
 const authRoutes = require("./routes/authRoutes");
 const shopRoutes = require("./routes/shopRoutes");
+const productRoutes = require("./routes/productRoutes");
+const adminProductRoutes = require("./routes/adminProductRoutes");
 
 const Cart = require("./models/Cart");
 const Wishlist = require("./models/Wishlist");
+const Product = require("./models/Product");
 
 const app = express();
 
@@ -53,6 +56,12 @@ app.use("/api/auth", authRoutes);
 // Shopping routes
 app.use("/api/shop", shopRoutes);
 
+// Product routes
+app.use("/api/products", productRoutes);
+
+// Admin product and inventory routes
+app.use("/api/admin", adminProductRoutes);
+
 // Route not found
 app.use((req, res) => {
   res.status(404).json({
@@ -84,10 +93,11 @@ const startServer = async () => {
 
     await connectDB();
 
-    // Ensure unique customer cart and wishlist indexes
+    // Ensure required database indexes
     await Promise.all([
       Cart.createIndexes(),
-      Wishlist.createIndexes()
+      Wishlist.createIndexes(),
+      Product.createIndexes()
     ]);
 
     app.listen(PORT, () => {
