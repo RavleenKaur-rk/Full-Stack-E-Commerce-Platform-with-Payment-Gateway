@@ -47,7 +47,7 @@ export default function AuthPage({ mode = "login" }) {
       navigate(
         getUser()?.role === "admin"
           ? "/admin"
-          : "/account",
+          : "/",
         { replace: true }
       );
     }
@@ -187,7 +187,7 @@ export default function AuthPage({ mode = "login" }) {
           return;
         }
 
-        let destination = "/account";
+        let destination = "/";
         let shoppingError = "";
 
         const requestedDestination =
@@ -212,7 +212,7 @@ export default function AuthPage({ mode = "login" }) {
               destination =
                 requestedDestination === "/checkout"
                   ? "/checkout"
-                  : pendingDestination || "/account";
+                  : pendingDestination || "/";
             }
           } else {
             destination = "/admin";
@@ -224,7 +224,7 @@ export default function AuthPage({ mode = "login" }) {
             "Your guest items have not been intentionally cleared. " +
             error.message;
 
-          destination = "/account";
+          destination = "/";
         }
 
         sessionStorage.removeItem("veloraAfterLogin");
