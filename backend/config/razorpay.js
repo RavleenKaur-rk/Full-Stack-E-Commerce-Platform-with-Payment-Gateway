@@ -16,4 +16,7 @@ const razorpay = new Razorpay({
   key_secret: keySecret
 });
 
+razorpay.api.rq.defaults.proxy = false;
+razorpay.api.rq.defaults.timeout = 15000;
+
 module.exports = razorpay;
