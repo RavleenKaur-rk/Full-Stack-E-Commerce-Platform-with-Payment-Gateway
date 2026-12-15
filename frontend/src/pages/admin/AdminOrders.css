@@ -1,0 +1,423 @@
+.vao-page {
+    color: #292929;
+    min-width: 0;
+  }
+  
+  .vao-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin: 25px 0;
+  }
+  
+  .vao-stat {
+    padding: 24px;
+    background: #fff;
+    border: 1px solid #e8e5df;
+    border-radius: 6px;
+  }
+  
+  .vao-stat span {
+    color: #777;
+    font-size: 13px;
+  }
+  
+  .vao-stat h2 {
+    font-size: 30px;
+    font-weight: 500;
+    margin: 12px 0 0;
+  }
+  
+  .vao-panel {
+    background: #fff;
+    border: 1px solid #e8e5df;
+    border-radius: 6px;
+    margin-bottom: 24px;
+    min-width: 0;
+  }
+  
+  .vao-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 24px;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .vao-filters input,
+  .vao-filters select {
+    padding: 12px 14px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #333;
+  }
+  
+  .vao-filters input {
+    flex: 1;
+    min-width: 220px;
+  }
+  
+  .vao-table-wrapper {
+    overflow-x: auto;
+  }
+  
+  .vao-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+    font-size: 13px;
+  }
+  
+  .vao-table th {
+    background: #faf9f6;
+    padding: 17px;
+    text-align: left;
+    color: #777;
+    font-weight: 500;
+  }
+  
+  .vao-table td {
+    padding: 20px 17px;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .vao-table td small {
+    display: block;
+    color: #888;
+    margin-top: 6px;
+  }
+  
+  .vao-table tbody tr:hover {
+    background: #fcfbf8;
+  }
+  
+  .vao-status {
+    display: inline-block;
+    padding: 7px 11px;
+    background: #f3ead8;
+    color: #967139;
+    border-radius: 4px;
+    font-size: 11px;
+    text-transform: capitalize;
+    white-space: nowrap;
+  }
+  
+  .vao-status.paid,
+  .vao-status.delivered {
+    background: #e6f2e8;
+    color: #39734a;
+  }
+  
+  .vao-status.packed,
+  .vao-status.shipped {
+    background: #e7eef8;
+    color: #426aa0;
+  }
+  
+  .vao-status.cancelled,
+  .vao-status.failed {
+    background: #f8e7e7;
+    color: #ae4a4a;
+  }
+  
+  .vao-status.refunded {
+    background: #ececec;
+    color: #555;
+  }
+  
+  .vao-button {
+    display: inline-block;
+    padding: 10px 15px;
+    background: #252525;
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+  }
+  
+  .vao-button:hover {
+    background: #92774d;
+    color: white;
+  }
+  
+  .vao-pagination {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-size: 13px;
+    color: #777;
+  }
+  
+  .vao-pagination button,
+  .vao-error button {
+    padding: 9px 15px;
+    border: 1px solid #ddd;
+    background: white;
+    margin-left: 8px;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+  
+  .vao-pagination button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  
+  .vao-empty {
+    padding: 50px 20px;
+    text-align: center;
+    color: #777;
+  }
+  
+  .vao-section {
+    padding: 26px;
+  }
+  
+  .vao-section h2 {
+    font-size: 20px;
+    font-weight: 500;
+    margin: 0 0 20px;
+  }
+  
+  .vao-section p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  
+  .vao-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  
+  .vao-section-header h2 {
+    margin-bottom: 5px;
+  }
+  
+  .vao-tracking {
+    display: flex;
+    padding: 30px 0;
+  }
+  
+  .vao-step {
+    flex: 1;
+    text-align: center;
+    position: relative;
+    color: #999;
+    font-size: 12px;
+    text-transform: capitalize;
+  }
+  
+  .vao-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 20px;
+    height: 2px;
+    width: 100%;
+    background: #ddd;
+  }
+  
+  .vao-step > div {
+    position: relative;
+    z-index: 1;
+    width: 42px;
+    height: 42px;
+    margin: 0 auto 12px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #eee;
+  }
+  
+  .vao-step.complete > div {
+    background: #527b60;
+    color: white;
+  }
+  
+  .vao-step.complete {
+    color: #333;
+  }
+  
+  .vao-details-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 24px;
+  }
+  
+  .vao-details-grid > div {
+    min-width: 0;
+  }
+  
+  .vao-product {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 0;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .vao-product:last-child {
+    border-bottom: none;
+  }
+  
+  .vao-product img {
+    width: 70px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+  
+  .vao-product > div {
+    flex: 1;
+    min-width: 0;
+  }
+  
+  .vao-product h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+  
+  .vao-product p {
+    margin: 3px 0;
+  }
+  
+  .vao-product strong {
+    font-size: 14px;
+  }
+  
+  .vao-info {
+    overflow-wrap: anywhere;
+    line-height: 1.8;
+  }
+  
+  .vao-info p {
+    margin: 5px 0;
+  }
+  
+  .vao-section hr {
+    border: none;
+    border-top: 1px solid #eee;
+    margin: 25px 0;
+  }
+  
+  .vao-price {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 10px 0;
+    font-size: 14px;
+  }
+  
+  .vao-total {
+    border-top: 1px solid #ddd;
+    margin: 12px 0 20px;
+    padding-top: 20px;
+    font-size: 19px;
+  }
+  
+  .vao-timeline {
+    border-left: 2px solid #ddd;
+    margin-left: 5px;
+    padding-left: 22px;
+  }
+  
+  .vao-event {
+    position: relative;
+    padding-bottom: 24px;
+  }
+  
+  .vao-event::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: -28px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #92774d;
+  }
+  
+  .vao-event h3 {
+    font-size: 15px;
+    text-transform: capitalize;
+  }
+  
+  .vao-event small {
+    color: #999;
+    font-size: 11px;
+  }
+  
+  .vao-event:last-child {
+    padding-bottom: 0;
+  }
+  
+  .vao-success,
+  .vao-error {
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    font-size: 13px;
+  }
+  
+  .vao-success {
+    background: #e7f2e8;
+    color: #39734a;
+  }
+  
+  .vao-error {
+    background: #f8e7e7;
+    color: #a63c3c;
+  }
+  
+  .vao-test-note {
+    background: #faf4e8;
+    color: #92774d;
+    padding: 12px;
+    font-size: 11px;
+    margin-top: 20px;
+    letter-spacing: 1px;
+  }
+  
+  @media (max-width: 1000px) {
+    .vao-details-grid {
+      grid-template-columns: 1fr;
+    }
+  
+    .vao-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  
+  @media (max-width: 600px) {
+    .vao-filters {
+      flex-direction: column;
+    }
+  
+    .vao-filters input {
+      min-width: 0;
+    }
+  
+    .vao-section {
+      padding: 18px;
+    }
+  
+    .vao-step {
+      font-size: 10px;
+    }
+  
+    .vao-product {
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+  }

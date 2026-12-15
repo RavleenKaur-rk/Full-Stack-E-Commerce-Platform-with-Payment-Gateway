@@ -1,0 +1,250 @@
+.vc-customers {
+    color: #25231f;
+    font-family: Arial, sans-serif;
+  }
+  
+  .vc-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 36px;
+  }
+  
+  .vc-eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #96866d;
+    font-weight: 600;
+  }
+  
+  .vc-heading h1 {
+    font-family: Georgia, serif;
+    font-size: 48px;
+    font-weight: 400;
+    margin: 20px 0;
+  }
+  
+  .vc-heading p {
+    color: #777;
+    font-size: 14px;
+  }
+  
+  .vc-primary {
+    background: #25231f;
+    color: white;
+    border: none;
+    padding: 16px 22px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  .vc-stats {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  
+  .vc-card {
+    background: white;
+    border: 1px solid #e4e1dc;
+    border-radius: 8px;
+    padding: 24px 20px;
+  }
+  
+  .vc-card p {
+    color: #777;
+    font-size: 13px;
+    margin: 0 0 25px;
+  }
+  
+  .vc-card h2 {
+    font-size: 32px;
+    font-weight: 500;
+    margin: 0;
+  }
+  
+  .vc-panel {
+    background: white;
+    border: 1px solid #e4e1dc;
+    border-radius: 8px;
+    padding: 25px;
+  }
+  
+  .vc-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+  }
+  
+  .vc-filters input,
+  .vc-filters select {
+    padding: 14px;
+    border: 1px solid #dedbd5;
+    background: white;
+    border-radius: 5px;
+    font-size: 13px;
+    color: #25231f;
+  }
+  
+  .vc-filters input {
+    flex: 1;
+    min-width: 200px;
+  }
+  
+  .vc-count {
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 25px;
+  }
+  
+  .vc-table-wrapper {
+    overflow-x: auto;
+  }
+  
+  .vc-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+  }
+  
+  .vc-table th {
+    text-align: left;
+    background: #f5f4f1;
+    padding: 16px 12px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #777;
+  }
+  
+  .vc-table td {
+    padding: 20px 12px;
+    border-bottom: 1px solid #eee;
+    font-size: 12px;
+  }
+  
+  .vc-person {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .vc-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #e9e4da;
+    color: #756951;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  
+  .vc-person strong {
+    display: block;
+    margin-bottom: 6px;
+  }
+  
+  .vc-person small {
+    color: #888;
+    font-size: 11px;
+  }
+  
+  .vc-badge {
+    display: inline-block;
+    padding: 8px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+  }
+  
+  .vc-green {
+    color: #487458;
+    background: #eaf1e9;
+  }
+  
+  .vc-yellow {
+    color: #a27a2b;
+    background: #faf1dd;
+  }
+  
+  .vc-red {
+    color: #b44e4e;
+    background: #f8e8e8;
+  }
+  
+  .vc-block,
+  .vc-unblock {
+    background: white;
+    padding: 9px 13px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+  }
+  
+  .vc-block {
+    color: #b44e4e;
+    border: 1px solid #e9caca;
+  }
+  
+  .vc-unblock {
+    color: #487458;
+    border: 1px solid #c9dfcf;
+  }
+  
+  .vc-customers button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  
+  .vc-error,
+  .vc-success {
+    padding: 16px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    font-size: 13px;
+  }
+  
+  .vc-error {
+    background: #f8e8e8;
+    color: #b44e4e;
+  }
+  
+  .vc-success {
+    background: #eaf1e9;
+    color: #487458;
+  }
+  
+  .vc-empty {
+    text-align: center;
+    padding: 45px 10px;
+    color: #888;
+  }
+  
+  @media (max-width: 1100px) {
+    .vc-stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  
+  @media (max-width: 650px) {
+    .vc-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  
+    .vc-heading {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  
+    .vc-heading h1 {
+      font-size: 36px;
+    }
+  
+    .vc-panel {
+      padding: 15px;
+    }
+  }

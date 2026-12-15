@@ -1,0 +1,172 @@
+.admin-coupons {
+  color: #292620;
+}
+
+.ac-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.ac-heading span {
+  color: #9b855e;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.ac-heading h1 {
+  font-size: 30px;
+  font-weight: 500;
+  margin: 10px 0;
+}
+
+.ac-heading p {
+  font-size: 13px;
+  color: #777;
+}
+
+.ac-primary {
+  background: #292620;
+  color: white;
+  border: 1px solid #292620;
+  padding: 13px 20px;
+  border-radius: 4px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ac-primary:hover:not(:disabled) {
+  background: #49443a;
+}
+
+.ac-form-panel {
+  background: white;
+  border: 1px solid #e6e3dd;
+  border-radius: 8px;
+  padding: 28px;
+  margin-bottom: 28px;
+}
+
+.ac-form-panel h2 {
+  font-size: 23px;
+  font-weight: 500;
+  margin: 0;
+}
+
+.ac-form-panel fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.ac-form-panel .admin-form-note {
+  margin: 20px 0;
+}
+
+.ac-table-panel {
+  background: white;
+  border: 1px solid #e6e3dd;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.ac-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.ac-table th {
+  padding: 18px 15px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: #f7f6f3;
+  color: #777;
+}
+
+.ac-table td {
+  padding: 20px 15px;
+  border-top: 1px solid #eeece7;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.ac-table strong {
+  font-size: 13px;
+  letter-spacing: 0.6px;
+}
+
+.ac-description {
+  color: #888;
+  font-size: 11px;
+  max-width: 220px;
+  line-height: 1.6;
+  margin: 7px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.ac-status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.ac-active {
+  background: #edf3ed;
+  color: #416b4e;
+}
+
+.ac-inactive {
+  background: #efefed;
+  color: #777;
+}
+
+.ac-expired {
+  background: #f9eaea;
+  color: #a44747;
+}
+
+.ac-scheduled {
+  background: #faf2df;
+  color: #a17a32;
+}
+
+.ac-empty {
+  text-align: center;
+  padding: 35px !important;
+  color: #888;
+}
+
+@media (max-width: 750px) {
+  .ac-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ac-form-panel {
+    padding: 18px;
+  }
+}
+
+.ac-form-panel .admin-form-grid select {
+  min-height: 46px;
+  padding: 13px 14px;
+  appearance: auto;
+  -webkit-appearance: auto;
+}
+
+.ac-form-panel .admin-form-grid input:not([type="checkbox"]) {
+  min-height: 46px;
+}
+

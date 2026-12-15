@@ -1,0 +1,296 @@
+.admin-reviews-page {
+  width: 100%;
+  min-width: 0;
+  color: #252525;
+}
+
+.ar-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.ar-heading span {
+  color: #a58b59;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.ar-heading h1 {
+  font-size: 30px;
+  font-weight: 600;
+  margin: 8px 0;
+}
+
+.ar-heading p {
+  color: #777;
+  font-size: 13px;
+}
+
+.ar-button {
+  background: #222;
+  color: white;
+  border: 1px solid #222;
+  padding: 12px 20px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.ar-statistics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.ar-stat-card {
+  background: white;
+  border: 1px solid #e8e5df;
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.ar-stat-card > span {
+  font-size: 13px;
+  color: #666;
+}
+
+.ar-stat-card strong {
+  display: block;
+  font-size: 32px;
+  font-weight: 600;
+  margin: 12px 0;
+}
+
+.ar-stat-card p {
+  font-size: 12px;
+  color: #888;
+  margin: 0;
+}
+
+.ar-panel {
+  background: white;
+  border: 1px solid #e8e5df;
+  border-radius: 8px;
+  padding: 22px;
+}
+
+.ar-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ar-toolbar input,
+.ar-toolbar select {
+  padding: 12px 14px;
+  border: 1px solid #dedbd5;
+  background: white;
+  border-radius: 5px;
+  font-size: 13px;
+  color: #333;
+}
+
+.ar-toolbar input {
+  flex: 1;
+  min-width: 180px;
+}
+
+.ar-results {
+  font-size: 12px;
+  color: #777;
+  padding: 20px 0;
+}
+
+.ar-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.ar-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+.ar-table th {
+  background: #f7f6f3;
+  padding: 15px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: #666;
+}
+
+.ar-table td {
+  padding: 18px 15px;
+  border-bottom: 1px solid #eee;
+  vertical-align: top;
+}
+
+.ar-table small {
+  display: block;
+  color: #888;
+  font-size: 11px;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+
+.ar-product {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 160px;
+}
+
+.ar-product img {
+  width: 48px;
+  height: 65px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.ar-product a {
+  color: #292929;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.ar-product a:hover {
+  text-decoration: underline;
+}
+
+.ar-review-content {
+  min-width: 220px;
+  max-width: 380px;
+}
+
+.ar-review-content p {
+  color: #666;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 8px 0;
+}
+
+.ar-review-content strong {
+  overflow-wrap: anywhere;
+}
+
+.ar-stars {
+  color: #b69a62;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  white-space: nowrap;
+}
+
+.ar-stars span {
+  color: #666;
+  font-size: 11px;
+}
+
+.ar-verified {
+  display: block;
+  color: #39734d;
+  font-size: 10px;
+  margin-top: 8px;
+}
+
+.ar-status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+.ar-status.visible {
+  background: #eaf5ed;
+  color: #39734d;
+}
+
+.ar-status.hidden {
+  background: #f1f1f1;
+  color: #666;
+}
+
+.ar-action {
+  background: white;
+  border: 1px solid;
+  border-radius: 4px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.ar-action.hide {
+  color: #a04444;
+  border-color: #dfbcbc;
+}
+
+.ar-action.restore {
+  color: #39734d;
+  border-color: #b5d1bf;
+}
+
+.admin-reviews-page button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ar-empty {
+  text-align: center;
+  padding: 65px 20px;
+  color: #777;
+}
+
+.ar-empty > span {
+  font-size: 45px;
+  color: #b69a62;
+}
+
+.ar-empty h3 {
+  font-size: 18px;
+  color: #333;
+}
+
+.ar-empty p {
+  font-size: 13px;
+}
+
+.ar-error,
+.ar-success {
+  padding: 14px;
+  margin-bottom: 20px;
+  border-radius: 5px;
+  font-size: 13px;
+}
+
+.ar-error {
+  background: #fff0f0;
+  color: #a33;
+}
+
+.ar-success {
+  background: #edf6ee;
+  color: #39734d;
+}
+
+@media (max-width: 750px) {
+  .ar-statistics {
+    grid-template-columns: 1fr;
+  }
+
+  .ar-panel {
+    padding: 14px;
+  }
+
+  .ar-heading h1 {
+    font-size: 24px;
+  }
+}

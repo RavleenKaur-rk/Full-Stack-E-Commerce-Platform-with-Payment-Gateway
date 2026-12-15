@@ -1,8 +1,19 @@
+import ProductRating from "../components/ProductRating";
 
 import { useState, useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { products, categories } from "../data/products";
-import { getSaved, toggleWishlist, addToBag } from "../utils/shop";
+import {
+  getPaginatedProducts,
+  getCategories,
+  getSizeStock,
+  getTotalStock
+} from "../utils/productApi";
+import {
+  getWishlist,
+  toggleWishlist,
+  addToBag
+} from "../utils/shop";
+
 import "./Products.css";
 
 function Products({ mode = "all" }) {
@@ -16,9 +27,76 @@ function Products({ mode = "all" }) {
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState("featured");
 
-  const [wishlist, setWishlist] = useState(
-    () => getSaved("veloraWishlist")
-  );
+  const [wishlist, setWishlist] = useState([]);
+  const [busy, setBusy] = useState(false);
+
+  const [products, setProducts] = useState([]);
+  const [categories, setCategories] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [catalogError, setCatalogError] = useState("");
+  const [reload, setReload] = useState(0);
+
+  const [pageSelection, setPageSelection] = useState({
+    key: "",
+    page: 1
+  });
+
+  const [pagination, setPagination] = useState({
+    currentPage: 1,
+    pageSize: 12,
+    totalProducts: 0,
+    totalPages: 0
+  });
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    getCategories(controller.signal)
+      .then(data => {
+        if (!controller.signal.aborted) {
+          setCategories(data);
+        }
+      })
+      .catch(error => {
+        if (!controller.signal.aborted) {
+          console.error(error.message);
+        }
+      });
+
+    return () => controller.abort();
+  }, [reload]);
+
+  useEffect(() => {
+    let active = true;
+    let requestId = 0;
+
+    async function refreshWishlist() {
+      const current = ++requestId;
+
+      try {
+        const saved = await getWishlist();
+
+        if (active && current === requestId) {
+          setWishlist(saved);
+        }
+      } catch (error) {
+        if (active && current === requestId) {
+          setMessage(error.message);
+        }
+      }
+    }
+
+    refreshWishlist();
+
+    window.addEventListener("authUpdated", refreshWishlist);
+    window.addEventListener("wishlistUpdated", refreshWishlist);
+
+    return () => {
+      active = false;
+      window.removeEventListener("authUpdated", refreshWishlist);
+      window.removeEventListener("wishlistUpdated", refreshWishlist);
+    };
+  }, []);
 
   const [message, setMessage] = useState("");
 
@@ -61,7 +139,9 @@ function Products({ mode = "all" }) {
   const currentPage = pageInfo[mode] || pageInfo.all;
 
   const visibleCategories =
-    mode === "clothing" ? clothingCategories : categories;
+    mode === "clothing"
+      ? clothingCategories.filter(item => categories.includes(item))
+      : categories;
 
   const selectedCategory =
     visibleCategories.find(
@@ -80,51 +160,119 @@ function Products({ mode = "all" }) {
     window.scrollTo(0, 0);
   }, [mode]);
 
-  let filtered = products.filter(product => {
-    if (mode === "new" && !product.isNew) {
-      return false;
+  const filterKey = JSON.stringify([
+    mode,
+    selectedCategory,
+    collection,
+    search,
+    sort
+  ]);
+
+  const page =
+    pageSelection.key === filterKey
+      ? pageSelection.page
+      : 1;
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    setLoading(true);
+    setCatalogError("");
+
+    async function loadProducts() {
+      try {
+        const data = await getPaginatedProducts({
+          page,
+          limit: 12,
+          category: selectedCategory,
+          search: search.trim(),
+          sort:
+            sort === "low"
+              ? "price-low"
+              : sort === "high"
+                ? "price-high"
+                : "featured",
+          collection:
+            mode === "collections"
+              ? collection
+              : undefined,
+          newArrival:
+            mode === "new" ? true : undefined,
+          clothingOnly:
+            mode === "clothing" ? true : undefined
+        }, controller.signal);
+
+        if (!controller.signal.aborted) {
+          if (
+            page > 1 &&
+            page > data.pagination.totalPages
+          ) {
+            setPageSelection({
+              key: filterKey,
+              page: Math.max(
+                1,
+                data.pagination.totalPages
+              )
+            });
+
+            return;
+          }
+
+          setProducts(data.products);
+          setPagination(data.pagination);
+        }
+
+      } catch (error) {
+        if (!controller.signal.aborted) {
+          setCatalogError(error.message);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
     }
 
+    const timer = setTimeout(loadProducts, 250);
+
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [filterKey, page, reload]);
+
+  const filtered = products;
+
+  function changePage(nextPage) {
     if (
-      mode === "clothing" &&
-      !clothingCategories.includes(product.category)
+      nextPage < 1 ||
+      nextPage > pagination.totalPages ||
+      nextPage === page
     ) {
-      return false;
+      return;
     }
 
-    if (
-      mode === "collections" &&
-      collection !== "All" &&
-      product.collection !== collection
-    ) {
-      return false;
-    }
+    setLoading(true);
 
-    if (
-      selectedCategory !== "All" &&
-      product.category !== selectedCategory
-    ) {
-      return false;
-    }
+    setPageSelection({
+      key: filterKey,
+      page: nextPage
+    });
 
-    const query = search.toLowerCase().trim();
-
-    return (
-      product.name.toLowerCase().includes(query) ||
-      product.category.toLowerCase().includes(query) ||
-      (product.collection || "")
-        .toLowerCase()
-        .includes(query)
-    );
-  });
-
-  if (sort === "low") {
-    filtered.sort((a, b) => a.price - b.price);
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
   }
 
-  if (sort === "high") {
-    filtered.sort((a, b) => b.price - a.price);
-  }
+  const pageNumbers = Array.from(
+    { length: pagination.totalPages },
+    (_, index) => index + 1
+  ).filter(number =>
+    number === 1 ||
+    number === pagination.totalPages ||
+    Math.abs(number - page) <= 2
+  );
 
   function handleCategory(item) {
     const updatedParams = new URLSearchParams(params);
@@ -138,11 +286,27 @@ function Products({ mode = "all" }) {
     setParams(updatedParams);
   }
 
-  function handleWishlist(id) {
-    setWishlist(toggleWishlist(id));
+  async function handleWishlist(id) {
+    if (busy) return;
+
+
+    setBusy(true);
+
+    try {
+      setWishlist(await toggleWishlist(id));
+    } catch (error) {
+      setMessage(error.message);
+    } finally {
+      setBusy(false);
+    }
   }
 
   function handleBag(product) {
+    if (getTotalStock(product) === 0) {
+      setMessage("This product is currently out of stock.");
+      return;
+    }
+
     setSelectedProduct(product);
     setSelectedSize("");
   }
@@ -152,18 +316,30 @@ function Products({ mode = "all" }) {
     setSelectedSize("");
   }
 
-  function confirmAddToBag() {
-    if (!selectedProduct || !selectedSize) {
+  async function confirmAddToBag() {
+    if (!selectedProduct || !selectedSize || busy) return;
+
+    if (getSizeStock(selectedProduct, selectedSize) === 0) {
+      setMessage("Selected size is out of stock.");
       return;
     }
 
-    addToBag(selectedProduct, selectedSize);
 
-    setMessage(
-      `${selectedProduct.name} (Size ${selectedSize}) added to bag!`
-    );
+    setBusy(true);
 
-    closeModal();
+    try {
+      await addToBag(selectedProduct, selectedSize, 1);
+
+      setMessage(
+        `${selectedProduct.name} (Size ${selectedSize}) added to bag!`
+      );
+
+      closeModal();
+    } catch (error) {
+      setMessage(error.message);
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
@@ -236,7 +412,21 @@ function Products({ mode = "all" }) {
         {/* SORTING */}
 
         <div className="products-toolbar">
-          <span>{filtered.length} PRODUCTS</span>
+          <span>
+            {loading
+              ? "LOADING PRODUCTS..."
+              : catalogError
+                ? "PRODUCTS UNAVAILABLE"
+                : pagination.totalProducts === 0
+                  ? "0 PRODUCTS"
+                  : `SHOWING ${
+                      (page - 1) * 12 + 1
+                    }–${
+                      (page - 1) * 12 + filtered.length
+                    } OF ${
+                      pagination.totalProducts
+                    } PRODUCTS`}
+          </span>
 
           <select
             value={sort}
@@ -275,10 +465,31 @@ function Products({ mode = "all" }) {
           </div>
         )}
 
+        {loading && (
+          <div className="no-products" role="status">
+            <h3>Loading collection...</h3>
+            <p>Please wait while we fetch the latest products.</p>
+          </div>
+        )}
+
+        {!loading && catalogError && (
+          <div className="no-products" role="alert">
+            <h3>Unable to load products</h3>
+            <p>{catalogError}</p>
+
+            <button
+              className="product-add"
+              onClick={() => setReload(value => value + 1)}
+            >
+              TRY AGAIN
+            </button>
+          </div>
+        )}
+
         {/* PRODUCTS GRID */}
 
         <div className="products-grid">
-          {filtered.map(product => (
+          {!loading && !catalogError && filtered.map(product => (
             <article
               className="product-card"
               key={product.id}
@@ -305,6 +516,7 @@ function Products({ mode = "all" }) {
                       ? "saved"
                       : ""
                   }`}
+                  disabled={busy}
                   onClick={() => handleWishlist(product.id)}
                   aria-label="Toggle wishlist"
                 >
@@ -327,15 +539,23 @@ function Products({ mode = "all" }) {
                   {product.name}
                 </Link>
 
+                <ProductRating
+                  averageRating={product.averageRating}
+                  totalReviews={product.totalReviews}
+                />
+
                 <p className="product-price">
                   ₹{product.price.toLocaleString("en-IN")}
                 </p>
 
                 <button
                   className="product-add"
+                  disabled={getTotalStock(product) === 0}
                   onClick={() => handleBag(product)}
                 >
-                  ADD TO BAG
+                  {getTotalStock(product) === 0
+                    ? "OUT OF STOCK"
+                    : "ADD TO BAG"}
                 </button>
 
               </div>
@@ -345,11 +565,63 @@ function Products({ mode = "all" }) {
 
         {/* EMPTY STATE */}
 
-        {filtered.length === 0 && (
+        {!loading && !catalogError && filtered.length === 0 && (
           <div className="no-products">
             <h3>No products found</h3>
             <p>Try another category or search.</p>
           </div>
+        )}
+
+        {/* PAGINATION */}
+
+        {!loading &&
+          !catalogError &&
+          pagination.totalPages > 1 && (
+          <nav
+            className="catalog-pagination"
+            aria-label="Product catalogue pages"
+          >
+            <button
+              disabled={page === 1}
+              onClick={() => changePage(page - 1)}
+            >
+              ← Previous
+            </button>
+
+            {pageNumbers.map((number, index) => (
+              <span
+                className="pagination-item"
+                key={number}
+              >
+                {index > 0 &&
+                  number - pageNumbers[index - 1] > 1 && (
+                  <span className="pagination-dots">
+                    …
+                  </span>
+                )}
+
+                <button
+                  className={
+                    page === number ? "active" : ""
+                  }
+                  aria-current={
+                    page === number ? "page" : undefined
+                  }
+                  aria-label={`Page ${number}`}
+                  onClick={() => changePage(number)}
+                >
+                  {number}
+                </button>
+              </span>
+            ))}
+
+            <button
+              disabled={page >= pagination.totalPages}
+              onClick={() => changePage(page + 1)}
+            >
+              Next →
+            </button>
+          </nav>
         )}
 
         {/* SIZE SELECTION MODAL */}
@@ -389,14 +661,17 @@ function Products({ mode = "all" }) {
               <h3>SELECT YOUR SIZE</h3>
 
               <div className="modal-sizes">
-                {(selectedProduct.sizes?.length
-                  ? selectedProduct.sizes
-                  : ["One Size"]
-                ).map(size => (
+                {(selectedProduct.sizes || []).map(size => (
                   <button
                     key={size}
                     className={
                       selectedSize === size ? "active" : ""
+                    }
+                    disabled={getSizeStock(selectedProduct, size) === 0}
+                    title={
+                      getSizeStock(selectedProduct, size) === 0
+                        ? "Out of stock"
+                        : "Available"
                     }
                     onClick={() => setSelectedSize(size)}
                   >
@@ -407,7 +682,11 @@ function Products({ mode = "all" }) {
 
               <button
                 className="modal-add"
-                disabled={!selectedSize}
+                disabled={
+                  !selectedSize ||
+                  busy ||
+                  getSizeStock(selectedProduct, selectedSize) === 0
+                }
                 onClick={confirmAddToBag}
               >
                 ADD TO BAG

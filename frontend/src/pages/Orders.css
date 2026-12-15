@@ -1,0 +1,469 @@
+.vo-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 65px 30px 90px;
+    color: #242424;
+  }
+  
+  .vo-heading {
+    text-align: center;
+    margin-bottom: 45px;
+  }
+  
+  .vo-heading > span {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #92774d;
+  }
+  
+  .vo-heading h1 {
+    font-family: Georgia, serif;
+    font-size: 48px;
+    font-weight: 400;
+    margin: 15px 0;
+  }
+  
+  .vo-heading p {
+    color: #777;
+    margin-bottom: 20px;
+    overflow-wrap: anywhere;
+  }
+  
+  .vo-heading a {
+    color: #555;
+    font-size: 13px;
+    text-decoration: none;
+  }
+  
+  .vo-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 35px;
+  }
+  
+  .vo-filters button {
+    padding: 11px 22px;
+    border: 1px solid #ddd;
+    background: white;
+    color: #444;
+    cursor: pointer;
+    font-size: 13px;
+    transition: 0.2s;
+  }
+  
+  .vo-filters button.selected,
+  .vo-filters button:hover {
+    background: #222;
+    color: white;
+    border-color: #222;
+  }
+  
+  .vo-list {
+    display: grid;
+    gap: 25px;
+  }
+  
+  .vo-card {
+    border: 1px solid #e5e0d9;
+    background: #fff;
+    margin-bottom: 24px;
+  }
+  
+  .vo-card-header,
+  .vo-card-footer {
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    background: #faf9f6;
+  }
+  
+  .vo-card-header {
+    border-bottom: 1px solid #e5e0d9;
+  }
+  
+  .vo-card-footer {
+    border-top: 1px solid #e5e0d9;
+  }
+  
+  .vo-card small {
+    color: #888;
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+  
+  .vo-card h3 {
+    font-size: 15px;
+    font-weight: 500;
+    margin: 7px 0;
+    overflow-wrap: anywhere;
+  }
+  
+  .vo-card p {
+    font-size: 13px;
+    color: #777;
+    margin: 6px 0;
+  }
+  
+  .vo-status {
+    padding: 8px 16px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: #f4ecd9;
+    color: #886522;
+  }
+  
+  .vo-status.paid,
+  .vo-status.delivered {
+    background: #e7f2e8;
+    color: #356541;
+  }
+  
+  .vo-status.packed,
+  .vo-status.shipped {
+    background: #e9eff8;
+    color: #355f96;
+  }
+  
+  .vo-status.cancelled {
+    background: #f8e8e8;
+    color: #a63c3c;
+  }
+  
+  .vo-status.refunded {
+    background: #ececec;
+    color: #555;
+  }
+  
+  .vo-items {
+    padding: 12px 28px;
+  }
+  
+  .vo-item {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .vo-item:last-child {
+    border-bottom: none;
+  }
+  
+  .vo-item img {
+    width: 90px;
+    height: 115px;
+    object-fit: cover;
+    background: #f3f1ed;
+  }
+  
+  .vo-item-info {
+    flex: 1;
+    min-width: 0;
+  }
+  
+  .vo-item-info strong {
+    display: block;
+    margin-top: 12px;
+    font-size: 15px;
+  }
+  
+  .vo-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background: #222;
+    color: white;
+    padding: 14px 24px;
+    border: 1px solid #222;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  
+  .vo-button:hover {
+    background: #92774d;
+    border-color: #92774d;
+    color: white;
+  }
+  
+  .vo-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  
+  .vo-full {
+    width: 100%;
+    margin-top: 20px;
+  }
+  
+  .vo-empty {
+    text-align: center;
+    padding: 60px 20px;
+    background: #faf9f6;
+  }
+  
+  .vo-empty h2 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+  }
+  
+  .vo-empty p {
+    color: #777;
+    margin: 15px 0 25px;
+  }
+  
+  .vo-section {
+    padding: 28px;
+  }
+  
+  .vo-section h2 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 400;
+    margin: 0 0 25px;
+  }
+  
+  .vo-section .vo-items {
+    padding: 0;
+  }
+  
+  .vo-details-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 25px;
+  }
+  
+  .vo-tracking {
+    display: flex;
+    padding: 20px 0;
+  }
+  
+  .vo-step {
+    flex: 1;
+    position: relative;
+    text-align: center;
+    color: #999;
+    font-size: 12px;
+  }
+  
+  .vo-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    width: 100%;
+    height: 2px;
+    background: #e0e0e0;
+  }
+  
+  .vo-step-circle {
+    position: relative;
+    z-index: 1;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #eee;
+    color: #999;
+    margin: 0 auto 12px;
+  }
+  
+  .vo-step.complete .vo-step-circle {
+    background: #92774d;
+    color: white;
+  }
+  
+  .vo-step.complete {
+    color: #333;
+  }
+  
+  .vo-notice {
+    background: #faf2ed;
+    color: #985b3c;
+    padding: 20px;
+  }
+  
+  .vo-timeline {
+    border-left: 1px solid #c9b89d;
+    padding-left: 22px;
+    margin-left: 6px;
+  }
+  
+  .vo-event {
+    position: relative;
+    padding-bottom: 25px;
+  }
+  
+  .vo-event::before {
+    content: "";
+    position: absolute;
+    left: -27px;
+    top: 5px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #92774d;
+  }
+  
+  .vo-event h3 {
+    text-transform: capitalize;
+  }
+  
+  .vo-event:last-child {
+    padding-bottom: 0;
+  }
+  
+  .vo-address {
+    line-height: 1.8;
+  }
+  
+  .vo-price-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 10px 0;
+    font-size: 14px;
+  }
+  
+  .vo-total {
+    border-top: 1px solid #ddd;
+    margin-top: 12px;
+    padding-top: 20px;
+    font-size: 18px;
+  }
+  
+  .vo-payment-note {
+    overflow-wrap: anywhere;
+  }
+  
+  .vo-test-note {
+    background: #faf6ed;
+    padding: 12px;
+    margin-top: 20px !important;
+    font-size: 11px !important;
+    color: #92774d !important;
+  }
+  
+  @media (max-width: 768px) {
+    .vo-page {
+      padding: 40px 16px 60px;
+    }
+  
+    .vo-heading h1 {
+      font-size: 36px;
+    }
+  
+    .vo-details-grid {
+      grid-template-columns: 1fr;
+    }
+  
+    .vo-card-header,
+    .vo-card-footer,
+    .vo-section {
+      padding: 20px;
+    }
+  
+    .vo-items {
+      padding: 10px 20px;
+    }
+  
+    .vo-step {
+      font-size: 10px;
+    }
+  
+    .vo-item img {
+      width: 70px;
+      height: 95px;
+    }
+  
+    .vo-card-footer .vo-button {
+      width: 100%;
+    }
+  }
+
+
+  .vo-cancel-section {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e5e5;
+  }
+  
+  .vo-cancel-button {
+    width: 100%;
+    padding: 14px;
+    background: transparent;
+    border: 1px solid #a94442;
+    color: #a94442;
+    cursor: pointer;
+    font-size: 12px;
+    letter-spacing: 1px;
+    transition: 0.2s;
+    margin: 10px 0;
+  }
+  
+  .vo-cancel-button:hover:not(:disabled) {
+    background: #a94442;
+    color: white;
+  }
+  
+  .vo-cancel-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  
+  .vo-cancel-form h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+  
+  .vo-cancel-form p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  
+  .vo-cancel-form textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 12px;
+    border: 1px solid #ddd;
+    margin: 15px 0;
+    resize: vertical;
+    font-family: inherit;
+    box-sizing: border-box;
+  }
+  
+  .vo-refund-success,
+  .vo-refund-notice,
+  .vo-refund-error {
+    padding: 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+  }
+  
+  .vo-refund-success {
+    background: #e8f3e9;
+    color: #39734a;
+  }
+  
+  .vo-refund-notice {
+    background: #faf3e5;
+    color: #967139;
+  }
+  
+  .vo-refund-error {
+    background: #f8e7e7;
+    color: #a94442;
+  }

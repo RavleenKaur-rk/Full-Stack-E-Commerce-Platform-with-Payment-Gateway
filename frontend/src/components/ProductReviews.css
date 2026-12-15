@@ -1,0 +1,284 @@
+.velora-reviews {
+  max-width: 1200px;
+  margin: 70px auto 40px;
+  padding: 40px 24px;
+  border-top: 1px solid #e5e1db;
+  color: #292929;
+}
+
+.reviews-heading {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.reviews-heading > span {
+  color: #a58b59;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.reviews-heading h2 {
+  font-family: Georgia, serif;
+  font-size: 36px;
+  font-weight: 400;
+  margin: 12px 0;
+}
+
+.reviews-heading p {
+  font-size: 14px;
+  color: #777;
+}
+
+.reviews-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  padding: 30px;
+  background: #faf9f6;
+}
+
+.reviews-average {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.reviews-average h3 {
+  font-family: Georgia, serif;
+  font-size: 48px;
+  font-weight: 400;
+  margin: 0;
+}
+
+.reviews-average small {
+  font-size: 20px;
+  color: #888;
+}
+
+.reviews-distribution {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.review-distribution-row {
+  display: grid;
+  grid-template-columns: 36px 1fr 25px;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+}
+
+.review-progress {
+  height: 7px;
+  background: #e5e1db;
+  overflow: hidden;
+}
+
+.review-progress > div {
+  height: 100%;
+  background: #b69a62;
+}
+
+.review-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 24px 0;
+  border-bottom: 1px solid #e5e1db;
+}
+
+.review-actions p {
+  flex: 1;
+  font-size: 13px;
+  color: #666;
+}
+
+.review-actions a {
+  color: #292929;
+  text-decoration: underline;
+}
+
+.review-actions button,
+.review-form-buttons button {
+  border: 1px solid #222;
+  background: #222;
+  color: white;
+  padding: 13px 20px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.velora-reviews button.review-outline {
+  background: transparent;
+  color: #222;
+}
+
+.velora-reviews button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.review-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 30px;
+  background: #faf9f6;
+  margin: 25px 0;
+}
+
+.review-form h3 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: 24px;
+}
+
+.review-form label {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.review-form input,
+.review-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  border: 1px solid #dcd7ce;
+  background: white;
+  font: inherit;
+  font-size: 14px;
+}
+
+.review-form textarea {
+  resize: vertical;
+}
+
+.review-form small {
+  text-align: right;
+  color: #888;
+}
+
+.review-star-picker {
+  display: flex;
+  gap: 8px;
+}
+
+.review-star-picker button {
+  background: none;
+  border: none;
+  color: #d8d3ca;
+  font-size: 32px;
+  cursor: pointer;
+}
+
+.review-star-picker button.selected {
+  color: #b69a62;
+}
+
+.review-form-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.customer-review {
+  padding: 25px 0;
+  border-bottom: 1px solid #e5e1db;
+}
+
+.customer-review-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.customer-review-header time {
+  margin-left: auto;
+  color: #888;
+  font-size: 12px;
+}
+
+.verified-purchase {
+  color: #39734d;
+  font-size: 11px;
+}
+
+.customer-review-stars {
+  color: #b69a62;
+  letter-spacing: 3px;
+  margin: 12px 0;
+}
+
+.customer-review h4 {
+  margin: 10px 0;
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.customer-review p {
+  color: #666;
+  line-height: 1.8;
+  font-size: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.reviews-empty {
+  text-align: center;
+  padding: 40px 15px;
+  color: #777;
+}
+
+.reviews-empty h3 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: 23px;
+}
+
+.review-error,
+.review-success {
+  padding: 12px;
+  font-size: 13px;
+}
+
+.review-error {
+  background: #fff0f0;
+  color: #a33;
+}
+
+.review-success {
+  background: #edf6ee;
+  color: #39734d;
+}
+
+@media (max-width: 650px) {
+  .velora-reviews {
+    margin-top: 35px;
+    padding: 25px 15px;
+  }
+
+  .reviews-summary {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .reviews-heading h2 {
+    font-size: 28px;
+  }
+
+  .review-form {
+    padding: 18px;
+  }
+
+  .customer-review-header time {
+    margin-left: 0;
+  }
+}

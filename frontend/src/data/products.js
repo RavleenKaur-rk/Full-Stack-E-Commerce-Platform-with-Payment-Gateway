@@ -502,7 +502,11 @@ export const products = categories.flatMap(category =>
 
     brand: "VELORA",
 
-    images: item.images || [item.image],
+    image: `/images/products/${category.toLowerCase()}-${index + 1}.jpg`,
+
+    images: [
+      `/images/products/${category.toLowerCase()}-${index + 1}.jpg`
+    ],
 
     sizes: item.sizes || getSizes(category),
 

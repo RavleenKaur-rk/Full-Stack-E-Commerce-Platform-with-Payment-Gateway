@@ -1025,3 +1025,77 @@
     color: #222;
     text-decoration: underline;
   }
+
+
+  .product-add:disabled,
+.modal-add:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.modal-sizes button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+/* Catalogue Pagination */
+
+.catalog-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 48px 0 30px;
+}
+
+.catalog-pagination button {
+  min-width: 42px;
+  min-height: 42px;
+  padding: 10px 15px;
+  border: 1px solid #d8d0c7;
+  background: transparent;
+  color: #302923;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.catalog-pagination button:hover:not(:disabled),
+.catalog-pagination button.active {
+  background: #302923;
+  border-color: #302923;
+  color: #ffffff;
+}
+
+.catalog-pagination button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pagination-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pagination-dots {
+  color: #81766c;
+  padding: 0 4px;
+}
+
+@media (max-width: 600px) {
+  .catalog-pagination {
+    gap: 6px;
+    margin: 30px 0;
+  }
+
+  .catalog-pagination button {
+    min-width: 34px;
+    min-height: 36px;
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+}

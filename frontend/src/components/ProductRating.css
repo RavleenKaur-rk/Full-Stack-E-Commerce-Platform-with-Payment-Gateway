@@ -1,0 +1,50 @@
+.velora-product-rating {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 8px 0 12px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.velora-rating-stars {
+  position: relative;
+  display: inline-block;
+  color: #dedbd5;
+  font-size: 16px;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.velora-rating-filled {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  color: #b69a62;
+}
+
+.velora-rating-value {
+  color: #292929;
+  font-weight: 600;
+}
+
+.velora-rating-count {
+  color: #777;
+  font-size: 11px;
+  letter-spacing: 0.2px;
+}
+
+.details-info .velora-product-rating {
+  margin: 12px 0 18px;
+}
+
+.details-info .velora-rating-stars {
+  font-size: 20px;
+}
+
+.details-info .velora-rating-count {
+  font-size: 13px;
+}
