@@ -41,3 +41,25 @@ The default backend port is 5001.
 Never commit the private .env file.
 Use test credentials during development.
 Use an HTTPS client origin in production.
+
+## Setup & Seed Scripts
+
+Run from the `backend` directory (after configuring `.env`):
+
+- `node scripts/seedProducts.js` - Seed product catalog
+- `node scripts/seedCoupons.js` - Seed sample discount coupons
+- `node scripts/initializeInventory.js` - Initialize product inventory records
+- `node scripts/updateProductImages.js` - Update product image paths
+- `node scripts/createAdmin.js` - Create an admin user
+
+## Email & OTP Test Scripts
+
+- `node scripts/testEmail.js` - Verify SMTP email configuration
+- `node scripts/testOTP.js` - OTP generation and validation tests
+- `node scripts/testOTPVerification.js` - OTP verification flow tests
+- `node scripts/testOTPConcurrentAttempts.js` - Concurrent OTP attempt tests
+- `node scripts/testOTPRaceCondition.js` - OTP race-condition tests
+- `node scripts/testOTPIntegration.js` - End-to-end OTP integration tests
+- `node scripts/testOTPDeliveryFailure.js` - SMTP delivery failure tests
+- `node scripts/testOTPRepetition.js` - OTP repetition and reuse prevention tests
+- `node scripts/testLiveOTP.js` - Interactive live OTP verification test
