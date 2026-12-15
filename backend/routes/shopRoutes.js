@@ -12,10 +12,17 @@ const {
   removeFromWishlist
 } = require("../controllers/shopController");
 
+const {
+  mergeGuestShopping
+} = require("../controllers/guestShopController");
+
 const router = express.Router();
 
 // All shopping routes require authentication
 router.use(protect);
+
+// Merge guest shopping data after authentication
+router.post("/merge", mergeGuestShopping);
 
 // Cart routes
 router.get("/cart", getCart);

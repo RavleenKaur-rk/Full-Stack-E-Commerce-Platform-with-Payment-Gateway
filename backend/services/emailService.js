@@ -14,17 +14,27 @@ const transporter = nodemailer.createTransport({
 // Verify SMTP connection
 async function verifyEmailConnection() {
   await transporter.verify();
-  console.log("VELORA Email Service Connected Successfully!");
+
+  console.log(
+    "VELORA Email Service Connected Successfully!"
+  );
 }
 
-// Send email
-async function sendEmail({ to, subject, text, html }) {
+// Send email with optional attachments
+async function sendEmail({
+  to,
+  subject,
+  text,
+  html,
+  attachments = []
+}) {
   return transporter.sendMail({
     from: process.env.EMAIL_FROM || process.env.SMTP_USER,
     to,
     subject,
     text,
-    html
+    html,
+    attachments
   });
 }
 

@@ -1,4 +1,5 @@
 const Product = require("../models/Product");
+const { attachProductRatings } = require("../services/ratingService");
 
 // Preserve existing frontend product structure
 
@@ -44,7 +45,10 @@ exports.getProducts = async (req, res) => {
       search,
       sort,
       collection,
-      newArrival
+      newArrival,
+      clothingOnly,
+      page,
+      limit
     } = req.query;
 
     const filter = {
@@ -78,6 +82,28 @@ exports.getProducts = async (req, res) => {
 
     if (category && category !== "All") {
       filter.category = category;
+    }
+
+    // Clothing-only catalogue
+
+    if (clothingOnly !== undefined) {
+      if (!["true", "false"].includes(clothingOnly)) {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid clothingOnly value"
+        });
+      }
+
+      if (clothingOnly === "true") {
+        const clothingCategories = [
+          "Summer", "Winter", "Dresses",
+          "Tops", "Jeans", "Outerwear"
+        ];
+
+        filter.$and = [
+          { category: { $in: clothingCategories } }
+        ];
+      }
     }
 
     // Collection filter
@@ -175,15 +201,81 @@ exports.getProducts = async (req, res) => {
         });
     }
 
-    const products = await Product.find(filter)
-      .sort(sortOption)
-      .lean();
+    const usePagination =
+      page !== undefined || limit !== undefined;
 
-    return res.status(200).json({
+    let currentPage = 1;
+    let pageSize = 12;
+
+    if (usePagination) {
+      const validInteger = value =>
+        typeof value === "string" &&
+        /^[1-9][0-9]*$/.test(value) &&
+        Number.isSafeInteger(Number(value));
+
+      if (
+        (page !== undefined && !validInteger(page)) ||
+        (limit !== undefined && !validInteger(limit))
+      ) {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid pagination parameters"
+        });
+      }
+
+      currentPage = Number(page ?? 1);
+      pageSize = Number(limit ?? 12);
+
+      if (pageSize > 100 || currentPage > 10000) {
+        return res.status(400).json({
+          success: false,
+          message: "Pagination limit exceeded"
+        });
+      }
+    }
+
+    const query = Product.find(filter)
+      .sort(sortOption);
+
+    if (usePagination) {
+      query
+        .skip((currentPage - 1) * pageSize)
+        .limit(pageSize);
+    }
+
+    const [products, totalProducts] = await Promise.all([
+      query.lean(),
+      usePagination
+        ? Product.countDocuments(filter)
+        : Promise.resolve(null)
+    ]);
+
+    const ratedProducts = await attachProductRatings(
+      products.map(formatProduct)
+    );
+
+    const response = {
       success: true,
-      count: products.length,
-      products: products.map(formatProduct)
-    });
+      count: ratedProducts.length,
+      products: ratedProducts
+    };
+
+    if (usePagination) {
+      const totalPages = Math.ceil(
+        totalProducts / pageSize
+      );
+
+      response.pagination = {
+        currentPage,
+        pageSize,
+        totalProducts,
+        totalPages,
+        hasNextPage: currentPage < totalPages,
+        hasPreviousPage: currentPage > 1
+      };
+    }
+
+    return res.status(200).json(response);
 
   } catch (error) {
     console.error(
@@ -223,9 +315,13 @@ exports.getProductById = async (req, res) => {
       });
     }
 
+    const [ratedProduct] = await attachProductRatings([
+      formatProduct(product)
+    ]);
+
     return res.status(200).json({
       success: true,
-      product: formatProduct(product)
+      product: ratedProduct
     });
 
   } catch (error) {

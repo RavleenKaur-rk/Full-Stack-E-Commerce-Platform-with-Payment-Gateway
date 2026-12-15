@@ -10,7 +10,7 @@ const otpRateLimitSchema = new mongoose.Schema(
 
     purpose: {
       type: String,
-      enum: ["signup", "login", "reset-password"],
+      enum: ["signup", "login", "reset-password", "admin-activation"],
       required: true
     },
 

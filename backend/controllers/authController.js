@@ -1,6 +1,19 @@
 const User = require("../models/User");
 const OtpVerification = require("../models/OtpVerification");
 const generateToken = require("../utils/generateToken");
+
+const {
+  createRefreshSession,
+  revokeRefreshSession,
+  revokeAllUserSessions
+} = require("../services/refreshSessionService");
+
+const {
+  setRefreshCookie,
+  readRefreshCookie
+} = require("../utils/refreshCookie");
+
+const mongoose = require("mongoose");
 const crypto = require("crypto");
 const jwt = require("jsonwebtoken");
 
@@ -61,7 +74,7 @@ const handleError = (res, error) => {
     );
   }
 
-  console.error("Authentication operation failed:", error);
+  console.error("Authentication operation failed:", error.name);
 
   return fail(res, 500, "Authentication operation failed");
 };
@@ -204,17 +217,29 @@ const loginUser = async (req, res) => {
       return fail(res, 401, "Invalid email or password");
     }
 
-    if (!user.isActive || !user.isEmailVerified) {
+    if (!user.isActive || user.authProvider !== "local") {
+      return fail(res, 403, "Account unavailable");
+    }
+
+    if (!user.isEmailVerified && user.role !== "admin") {
       return fail(res, 403, "Account unavailable or unverified");
     }
 
-    const challenge = await startOTP(user, "login");
+    const purpose =
+      user.role === "admin" && !user.isEmailVerified
+        ? "admin-activation"
+        : "login";
+
+    const challenge = await startOTP(user, purpose);
 
     return res.json({
       success: true,
-      message: "Check your email for the login OTP",
+      message:
+        purpose === "admin-activation"
+          ? "Check your email to activate your admin account"
+          : "Check your email for the login OTP",
       requiresOTP: true,
-      pendingToken: createPendingToken(user._id, "login"),
+      pendingToken: createPendingToken(user._id, purpose),
       ...challenge
     });
 
@@ -236,7 +261,7 @@ const verifyAuthOTP = async (req, res) => {
       phone
     } = req.body;
 
-    if (!["signup", "login"].includes(purpose)) {
+    if (!["signup", "login", "admin-activation"].includes(purpose)) {
       return fail(res, 400, "Invalid verification purpose");
     }
 
@@ -295,17 +320,51 @@ const verifyAuthOTP = async (req, res) => {
       return fail(res, 403, "Email verification required");
     }
 
+    if (
+      purpose === "admin-activation" &&
+      user.role !== "admin"
+    ) {
+      return fail(res, 403, "Admin access denied");
+    }
+
     user.lastLogin = new Date();
 
     await user.save();
+
+    const previousToken = readRefreshCookie(req);
+
+    if (previousToken) {
+      await revokeRefreshSession(previousToken);
+    }
+
+    const refreshSession = await createRefreshSession(
+      user,
+      req.get("User-Agent") || ""
+    );
+
+    const accessToken = generateToken(
+      user._id,
+      user.authVersion ?? 0,
+      refreshSession.tokenFamily
+    );
+
+    setRefreshCookie(
+      res,
+      refreshSession.token,
+      refreshSession.expiresAt
+    );
+
+    res.set("Cache-Control", "no-store");
 
     return res.json({
       success: true,
       message:
         purpose === "signup"
           ? "Registration successful"
-          : "Login successful",
-      token: generateToken(user._id),
+          : purpose === "admin-activation"
+            ? "Admin account activated successfully"
+            : "Login successful",
+      token: accessToken,
       user: publicUser(user)
     });
 
@@ -454,9 +513,43 @@ const resetPassword = async (req, res) => {
       return fail(res, 403, "Password reset unavailable");
     }
 
-    user.password = password;
+    const session = await mongoose.startSession();
 
-    await user.save();
+    try {
+      await session.withTransaction(async () => {
+        const currentUser = await User.findById(
+          user._id
+        ).session(session);
+
+        if (
+          !currentUser ||
+          !currentUser.isActive ||
+          !currentUser.isEmailVerified ||
+          currentUser.authProvider !== "local"
+        ) {
+          throw new Error("Account unavailable");
+        }
+
+        currentUser.password = password;
+        currentUser.authVersion =
+          (currentUser.authVersion ?? 0) + 1;
+
+        await currentUser.save({ session });
+
+        await revokeAllUserSessions(
+          currentUser._id,
+          "password-reset",
+          session
+        );
+      }, {
+        readConcern: { level: "snapshot" },
+        writeConcern: { w: "majority" },
+        readPreference: "primary"
+      });
+
+    } finally {
+      await session.endSession();
+    }
 
     return res.json({
       success: true,

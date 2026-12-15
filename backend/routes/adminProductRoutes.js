@@ -14,6 +14,20 @@ const {
   getInventory
 } = require("../controllers/adminProductController");
 
+const {
+  getCustomers,
+  updateCustomerStatus
+} = require("../controllers/adminCustomerController");
+
+const {
+  getAdminOrders,
+  getAdminOrder,
+  updateOrderStatus
+} = require("../controllers/adminOrderController");
+
+const {
+    getAnalytics
+  } = require("../controllers/adminAnalyticsController");
 const router = express.Router();
 
 // Protect every admin route
@@ -34,4 +48,15 @@ router.patch("/products/:id/restore", restoreProduct);
 router.patch("/products/:id/inventory", updateInventory);
 router.get("/inventory", getInventory);
 
+// Customer management
+router.get("/customers", getCustomers);
+router.patch("/customers/:id/status", updateCustomerStatus);
+
+// Order management
+router.get("/orders", getAdminOrders);
+router.get("/orders/:id", getAdminOrder);
+router.patch("/orders/:id/status", updateOrderStatus);
+
+// Analytics
+router.get("/analytics", getAnalytics);
 module.exports = router;

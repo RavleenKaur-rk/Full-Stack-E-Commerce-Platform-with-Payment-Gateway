@@ -11,13 +11,26 @@ const authRoutes = require("./routes/authRoutes");
 const shopRoutes = require("./routes/shopRoutes");
 const productRoutes = require("./routes/productRoutes");
 const adminProductRoutes = require("./routes/adminProductRoutes");
+const adminCouponRoutes = require("./routes/adminCouponRoutes");
+const Coupon = require("./models/Coupon");
 
 const Cart = require("./models/Cart");
 const Wishlist = require("./models/Wishlist");
 const Product = require("./models/Product");
+const addressRoutes = require("./routes/addressRoutes");
+const orderRoutes = require("./routes/orderRoutes");
+const reviewRoutes = require("./routes/reviewRoutes");
+const Review = require("./models/Review");
+const RefreshSession = require("./models/RefreshSession");
+
+const adminReviewRoutes = require("./routes/adminReviewRoutes");
 
 const app = express();
 
+
+const Order = require("./models/Order");
+const PaymentEvent = require("./models/PaymentEvent");
+const paymentRoutes = require("./routes/paymentRoutes");
 app.use(helmet());
 
 app.use(
@@ -29,10 +42,20 @@ app.use(
 );
 
 app.use(cookieParser());
-
+app.use("/api/payments", paymentRoutes);
 app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: true }));
+const {
+  startReservationCleanup
+} = require("./jobs/reservationCleanup");
 
+const {
+  startOrderEmailJob
+} = require("./jobs/orderEmailJob");
+
+const {
+  startRefundCleanup
+} = require("./jobs/refundCleanup");
 // Root route
 app.get("/", (req, res) => {
   res.json({
@@ -58,9 +81,14 @@ app.use("/api/shop", shopRoutes);
 
 // Product routes
 app.use("/api/products", productRoutes);
+app.use("/api/reviews", reviewRoutes);
+app.use("/api/admin/reviews", adminReviewRoutes);
 
 // Admin product and inventory routes
+app.use("/api/admin/coupons", adminCouponRoutes);
 app.use("/api/admin", adminProductRoutes);
+app.use("/api/addresses", addressRoutes);
+app.use("/api/orders", orderRoutes);
 
 // Route not found
 app.use((req, res) => {
@@ -91,15 +119,42 @@ const startServer = async () => {
       throw new Error("JWT_SECRET is missing");
     }
 
+    if (process.env.NODE_ENV === "production") {
+      if (!process.env.CLIENT_URL) {
+        throw new Error(
+          "CLIENT_URL is required in production"
+        );
+      }
+
+      const clientUrl = new URL(process.env.CLIENT_URL);
+
+      if (
+        clientUrl.protocol !== "https:" ||
+        clientUrl.origin !== process.env.CLIENT_URL
+      ) {
+        throw new Error(
+          "CLIENT_URL must be a valid HTTPS origin"
+        );
+      }
+    }
+
     await connectDB();
 
     // Ensure required database indexes
     await Promise.all([
       Cart.createIndexes(),
       Wishlist.createIndexes(),
-      Product.createIndexes()
+      Product.createIndexes(),
+      Order.createIndexes(),
+      PaymentEvent.createIndexes(),
+      Coupon.createIndexes(),
+      Review.createIndexes(),
+      RefreshSession.createIndexes()
     ]);
 
+    startReservationCleanup();
+    startOrderEmailJob();
+    startRefundCleanup();
     app.listen(PORT, () => {
       console.log("--------------------------------");
       console.log("VELORA Backend Server Started");

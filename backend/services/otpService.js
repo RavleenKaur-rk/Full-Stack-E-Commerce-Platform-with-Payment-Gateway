@@ -25,7 +25,8 @@ const {
 const allowedPurposes = [
   "signup",
   "login",
-  "reset-password"
+  "reset-password",
+  "admin-activation"
 ];
 
 // Validate authentication purpose
@@ -77,6 +78,18 @@ const getValidUser = async ({
 
   if (!user || !user.isActive) {
     throw new Error("User not found or inactive");
+  }
+
+  if (purpose === "admin-activation") {
+    if (
+      user.role !== "admin" ||
+      user.authProvider !== "local" ||
+      user.isEmailVerified
+    ) {
+      throw new Error("Invalid admin activation request");
+    }
+
+    return user;
   }
 
   if (
@@ -622,6 +635,31 @@ const verifyEmailOTP = async ({
         throw new Error(
           "OTP challenge is no longer active"
         );
+      }
+
+      // Activate administrator within the OTP transaction
+      if (purpose === "admin-activation") {
+        const activated = await User.updateOne(
+          {
+            _id: user._id,
+            email: record.destination,
+            role: "admin",
+            authProvider: "local",
+            isActive: true,
+            isEmailVerified: { $ne: true }
+          },
+          {
+            $set: {
+              isEmailVerified: true,
+              lastLogin: new Date()
+            }
+          },
+          { session }
+        );
+
+        if (activated.modifiedCount !== 1) {
+          throw new Error("Admin account activation failed");
+        }
       }
 
       return {

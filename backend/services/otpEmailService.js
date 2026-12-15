@@ -14,6 +14,11 @@ const sendOTPEmail = async (email, otp, purpose) => {
       heading: "Verify your login",
       message: "securely log in to your VELORA account"
     },
+    "admin-activation": {
+      subject: "VELORA - Admin Account Activation",
+      heading: "Activate your admin account",
+      message: "securely activate your VELORA administrator account"
+    },
     "reset-password": {
       subject: "VELORA - Password Reset Verification",
       heading: "Reset your password",
@@ -36,7 +41,7 @@ const sendOTPEmail = async (email, otp, purpose) => {
   const content = purposes[purpose];
 
   const text = `
-Hello Customer,
+${purpose === "admin-activation" ? "Hello Administrator," : "Hello Customer,"}
 
 Your VELORA verification code is: ${otp}
 
@@ -82,7 +87,7 @@ border:1px solid #e5dfd8;">
       ${content.heading}
     </h2>
 
-    <p>Hello Customer,</p>
+    <p>${purpose === "admin-activation" ? "Hello Administrator," : "Hello Customer,"}</p>
 
     <p style="line-height:1.7;color:#555555;">
       Use the verification code below to ${content.message}.

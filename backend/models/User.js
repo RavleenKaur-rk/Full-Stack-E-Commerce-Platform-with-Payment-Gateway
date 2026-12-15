@@ -79,6 +79,13 @@ const userSchema = new mongoose.Schema(
       default: true
     },
 
+    authVersion: {
+      type: Number,
+      default: 0,
+      min: 0,
+      validate: Number.isInteger
+    },
+
     lastLogin: {
       type: Date,
       default: null
